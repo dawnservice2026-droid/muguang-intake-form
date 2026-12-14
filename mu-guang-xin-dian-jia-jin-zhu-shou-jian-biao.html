@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>暮光預約系統｜新店家進駐收件表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1a1a;--muted:#6f6a66;--line:#e3ded8;--bg:#f7f5f2;--card:#fff;--accent:#b76e79;--accent-dark:#9d5561;--accent-soft:#faf0f1;--ok:#2e7d52;--err:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:16px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 150px}
+header{text-align:center;padding:34px 0 6px}
+header .en{letter-spacing:.35em;font-size:12px;color:var(--muted);text-transform:uppercase}
+header h1{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;font-size:32px;margin:10px 0 8px}
+header p{color:var(--muted);margin:0;font-size:15px}
+.warn{background:var(--accent-soft);border:1px solid #ecd3d7;border-radius:14px;padding:16px 20px;margin:26px 0;font-size:15px}
+.warn b{color:var(--accent-dark)}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 10px;margin:20px 0}
+section h2{font-family:"Noto Serif TC",serif;font-size:20px;margin:0 0 4px}
+section .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;margin-right:10px;font-family:"Noto Sans TC",sans-serif;vertical-align:2px}
+label.f{display:block;margin:0 0 16px}
+label.f>span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+label.f>span i{color:var(--accent);font-style:normal}
+label.f small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=time],textarea,select{width:100%;min-height:44px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+input.invalid{border-color:var(--err);background:#fdf3f2}
+textarea{min-height:76px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.choices{display:grid;gap:10px;margin:0 0 16px}
+.choice{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;background:#fff;min-height:48px}
+.choice:hover{border-color:var(--accent)}
+.choice input{margin-top:5px;accent-color:var(--accent);width:19px;height:19px;flex:none}
+.choice b{display:block;font-size:15px}
+.choice span span{color:var(--muted);font-size:14px}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.group-label{font-size:14px;font-weight:600;margin:4px 0 8px}
+.rows{display:grid;gap:10px;margin-bottom:10px}
+.rowcard{border:1px solid var(--line);border-radius:12px;padding:14px 14px 2px;position:relative;background:#fffdfc}
+.rowgrid{display:grid;gap:0 12px}
+.rowgrid.c3{grid-template-columns:1fr 1.4fr 1fr}
+.rowgrid.c4{grid-template-columns:1fr 1fr 1fr 1.3fr}
+.rowgrid.csvc{grid-template-columns:1.6fr .8fr .7fr 1.2fr}
+.rowcard label.f>span{font-size:13px;color:var(--muted);font-weight:500}
+.del{position:absolute;top:6px;right:6px;border:none;background:none;color:var(--muted);cursor:pointer;font-size:20px;width:36px;height:36px;border-radius:50%}
+.del:hover{color:var(--accent);background:var(--accent-soft)}
+.add{border:1px dashed #cfc8c0;background:#fff;border-radius:10px;width:100%;min-height:44px;padding:10px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;margin:0 0 18px}
+.add:hover{border-color:var(--accent);color:var(--accent)}
+.inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.check{display:flex;gap:10px;align-items:center;margin:0 0 14px;cursor:pointer;min-height:40px}
+.check input{width:19px;height:19px;accent-color:var(--accent);flex:none}
+.week{display:grid;gap:8px;margin-bottom:14px}
+.day{display:grid;grid-template-columns:64px 1fr 1fr;gap:8px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fffdfc}
+.day .dname{font-weight:600;font-size:15px;padding-bottom:10px}
+.day label{font-size:12px;color:var(--muted);display:block}
+.day label input{margin-top:3px;padding:8px 9px;min-height:40px;font-size:15px}
+.day .lunch{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.day .off{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);cursor:pointer;min-height:36px}
+.day .off input{width:18px;height:18px;accent-color:var(--accent)}
+.day.is-off .times{opacity:.35;pointer-events:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 18px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bar .inner{max-width:860px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar .prog{flex:1;min-width:130px;font-size:13px;color:var(--muted)}
+.track{height:6px;background:var(--line);border-radius:3px;margin-top:5px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s}
+button.act{border:none;border-radius:999px;min-height:46px;padding:12px 24px;font:inherit;font-size:15px;cursor:pointer;background:var(--ink);color:#fff}
+button.act.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button.act.primary{background:var(--accent)}
+button.act:hover:not(:disabled){opacity:.88}
+button.act:disabled{opacity:.55;cursor:wait}
+.status{display:none;border-radius:14px;padding:18px 20px;margin:20px 0;font-size:15px}
+.status.show{display:block}
+.status.ok{background:#eef6f1;border:1px solid #c4e0d0;color:#1e5c3a}
+.status.err{background:#fdf0ef;border:1px solid #f0c9c6;color:#7c1d18}
+.status b{display:block;font-size:17px;margin-bottom:4px;font-family:"Noto Serif TC",serif}
+.status .acts{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:640px){
+  .wrap{padding:18px 12px 170px}
+  header h1{font-size:26px}
+  section{padding:20px 16px 6px;border-radius:14px}
+  .grid2,.rowgrid.c3,.rowgrid.c4,.rowgrid.csvc{grid-template-columns:1fr}
+  .rowgrid.csvc{grid-template-columns:1fr 1fr}
+  .day{grid-template-columns:52px 1fr 1fr;padding:10px 12px}
+  .bar .prog{flex-basis:100%}
+  .bar button.act{flex:1}
+}
+@media print{.bar,.add,.del{display:none}body{background:#fff}section{break-inside:avoid}.wrap{padding-bottom:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="en">Muguang Booking System</div>
+  <h1>新店家進駐收件表</h1>
+  <p>親愛的老闆娘您好，這份表是幫您的店把線上預約開起來的資料收集。<br>
+  不用一次想得很完美，先照現在的做法填，我們會再跟您確認。</p>
+</header>
+
+<div class="warn">
+  <b>重要：金鑰與密碼請勿貼在聊天室。</b><br>
+  LINE、Google 的金鑰和任何密碼，都不要寫在這份表、也不要傳訊息給我們。
+  後續我們會給您一個安全的後台欄位，請您在那裡自己填，我們看不到內容。<br>
+  填好後按下方「送出收件表」，內容會直接寄到我們信箱，不用再另外傳檔案。
+</div>
+
+<form id="form" autocomplete="off" novalidate>
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<section>
+  <h2><span class="num">1</span>店家基本資料</h2>
+  <p class="sub">客人會在預約頁看到的資訊。</p>
+  <div class="grid2">
+    <label class="f"><span>店名 <i>*</i></span><input type="text" name="店名" required placeholder="例：小花美睫工作室"></label>
+    <label class="f"><span>預約網址代碼 <i>*</i></span>
+      <input type="text" name="預約網址代碼" required pattern="[a-z0-9_]{2,40}" placeholder="例：beauty01" autocapitalize="none">
+      <small>英文小寫、數字或底線，2–40 字，之後就是您的預約連結。</small></label>
+    <label class="f"><span>負責人姓名 <i>*</i></span><input type="text" name="負責人姓名" required></label>
+    <label class="f"><span>聯絡電話 <i>*</i></span><input type="tel" name="聯絡電話" required></label>
+    <label class="f"><span>聯絡 Email</span><input type="email" name="聯絡 Email"></label>
+    <label class="f"><span>店家地址</span><input type="text" name="店家地址"></label>
+  </div>
+  <div class="group-label">地址要怎麼顯示？</div>
+  <div class="choices">
+    <label class="choice"><input type="radio" name="地址顯示方式" value="直接公開顯示"><span><b>直接公開顯示</b><span>客人一進預約頁就看得到地址</span></span></label>
+    <label class="choice"><input type="radio" name="地址顯示方式" value="預約成功後才顯示" checked><span><b>預約成功後才顯示</b><span>住家工作室建議選這個</span></span></label>
+    <label class="choice"><input type="radio" name="地址顯示方式" value="不顯示地址，只顯示大概區域"><span><b>不顯示地址</b><span>只顯示大概區域</span></span></label>
+  </div>
+  <label class="f"><span>店家簡介</span><textarea name="店家簡介" placeholder="一兩句話介紹您的店"></textarea></label>
+  <label class="check"><input type="checkbox" name="有 Logo 圖檔" value="有">我有 Logo 圖檔（之後再附檔給你們）</label>
+</section>
+
+<section>
+  <h2><span class="num">2</span>您的店是哪一種型態？</h2>
+  <p class="sub">三選一，這會決定排班和防撞的方式。</p>
+  <div class="choices">
+    <label class="choice"><input type="radio" name="組織模式" value="一人多據點"><span><b>一人多據點</b><span>只有您一位服務人員，但在兩個以上地點接客</span></span></label>
+    <label class="choice"><input type="radio" name="組織模式" value="單店多人員" checked><span><b>單店多人員</b><span>一間店，多位服務人員</span></span></label>
+    <label class="choice"><input type="radio" name="組織模式" value="多分店多人員"><span><b>多分店多人員</b><span>多間分店，每間店有多位服務人員</span></span></label>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>分店與人員</h2>
+  <p class="sub">有幾間、幾位就加幾列。</p>
+  <div class="group-label">分店</div>
+  <div class="rows" id="branches"></div>
+  <button type="button" class="add" data-add="branches">＋ 新增一間分店</button>
+  <div class="group-label">服務人員</div>
+  <div class="rows" id="staff"></div>
+  <button type="button" class="add" data-add="staff">＋ 新增一位人員</button>
+  <div class="choices">
+    <label class="choice"><input type="radio" name="可否指定人員" value="可以指定" checked><span><b>客人可以指定服務人員</b></span></label>
+    <label class="choice"><input type="radio" name="可否指定人員" value="不行，系統安排"><span><b>不行，系統安排就好</b></span></label>
+  </div>
+  <label class="f"><span>指定人員加價（沒有就空白）</span>
+    <span class="inline">NT$ <input type="number" name="指定人員加價" min="0" style="width:150px"></span></label>
+</section>
+
+<section>
+  <h2><span class="num">4</span>每週常態營業時間</h2>
+  <p class="sub">先填每週固定班表，臨時公休之後隨時可以再調整。</p>
+  <div class="week" id="week"></div>
+  <label class="check"><input type="checkbox" name="人員班表不同" value="是">每位人員的班表不一樣（請在最後一欄說明誰哪天上班）</label>
+  <div class="grid2">
+    <label class="f"><span>客人最晚要在多久前預約？</span><input type="text" name="最少提前預約" placeholder="例：至少提前 2 小時"></label>
+    <label class="f"><span>最多可以預約到幾天後？</span><input type="text" name="開放預約天數" placeholder="例：開放未來 30 天"></label>
+  </div>
+  <div class="choices">
+    <label class="choice"><input type="radio" name="預約確認方式" value="直接成立" checked><span><b>預約送出直接成立</b></span></label>
+    <label class="choice"><input type="radio" name="預約確認方式" value="要店家確認才成立"><span><b>要我確認才成立</b></span></label>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>服務項目與價格</h2>
+  <p class="sub">客人會看到的價目表。</p>
+  <div class="rows" id="services"></div>
+  <button type="button" class="add" data-add="services">＋ 新增一項服務</button>
+  <label class="f"><span>加購項目</span><textarea name="加購項目" placeholder="例：下睫毛 +NT$300、多 15 分鐘"></textarea></label>
+  <label class="f"><span>施作前提醒客人的事</span><textarea name="施作前注意事項" placeholder="例：請素顏到店、舊作需先卸除"></textarea></label>
+</section>
+
+<section>
+  <h2><span class="num">6</span>訂金與取消規則</h2>
+  <p class="sub">照您現在的做法填就好。</p>
+  <div class="choices">
+    <label class="choice"><input type="radio" name="是否收訂金" value="不收訂金" checked><span><b>不收訂金</b></span></label>
+    <label class="choice"><input type="radio" name="是否收訂金" value="收訂金"><span><b>收訂金</b></span></label>
+  </div>
+  <div class="grid2">
+    <label class="f"><span>每筆訂金 NT$</span><input type="number" name="訂金金額" min="0"></label>
+    <label class="f"><span>訂金怎麼付</span>
+      <select name="訂金付款方式"><option value="">請選擇</option><option>轉帳</option><option>LINE Pay</option><option>其他</option></select></label>
+    <label class="f"><span>多久沒付訂金自動取消</span><input type="text" name="訂金繳付期限" placeholder="例：5 小時內"></label>
+    <label class="f"><span>遲到多久算取消</span><input type="text" name="遲到規則" placeholder="例：遲到 15 分鐘視同取消、訂金不退"></label>
+  </div>
+  <label class="f"><span>取消或改期規則</span>
+    <textarea name="取消改期規則" placeholder="例：3 天前取消全額退、1–2 天前退一半、當天不退"></textarea></label>
+</section>
+
+<section>
+  <h2><span class="num">7</span>LINE 與 Google 日曆</h2>
+  <p class="sub">需要時我們會給您安全欄位填寫，金鑰不要寫在這裡。</p>
+  <div class="choices">
+    <label class="choice"><input type="radio" name="LINE 官方帳號" value="已有" checked><span><b>我有店家的 LINE 官方帳號</b></span></label>
+    <label class="choice"><input type="radio" name="LINE 官方帳號" value="還沒有，需要協助申請"><span><b>還沒有，需要協助申請</b></span></label>
+  </div>
+  <label class="check"><input type="checkbox" name="LINE 預約通知" value="要" checked>希望客人用 LINE 收到預約確認和提醒</label>
+  <label class="check"><input type="checkbox" name="Google 日曆同步" value="要">希望預約自動同步到 Google 日曆（您只需共享日曆並提供日曆 ID，不需要給密碼）</label>
+</section>
+
+<section>
+  <h2><span class="num">8</span>其他想告訴我們的</h2>
+  <p class="sub">停車方式、入店注意事項、人員班表補充，都可以寫在這裡。</p>
+  <label class="f"><textarea name="其他補充" style="min-height:110px"></textarea></label>
+</section>
+
+<div class="status" id="status" role="status" aria-live="polite"></div>
+
+<footer>填好後按下方「送出收件表」，內容會直接寄到我們信箱。<br>
+我們會先幫您把店建好、自己測試一遍，確認沒問題才正式開放預約。</footer>
+</form>
+</div>
+
+<div class="bar"><div class="inner">
+  <div class="prog"><span id="progText">必填完成度 0%</span><div class="track"><div class="fill" id="fill"></div></div></div>
+  <button type="button" class="act alt" id="btnCopy">複製填寫內容</button>
+  <button type="button" class="act primary" id="btnSubmit">送出收件表</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var ENDPOINT='https://formsubmit.co/ajax/johnsoneva0101@gmail.com';
+
+var rowDefs={
+  branches:{cls:'c3',fields:['分店名稱','分店地址','分店電話'],labels:['分店名稱','地址','電話']},
+  staff:{cls:'c4',fields:['人員姓名','職稱','所屬分店','可施作服務'],labels:['姓名／暱稱','職稱','在哪間分店','可以做哪些服務']},
+  services:{cls:'csvc',fields:['服務名稱','價格','時長分鐘','服務備註'],labels:['服務名稱','價格 NT$','分鐘','備註']}
+};
+function addRow(id){
+  var def=rowDefs[id];
+  var card=document.createElement('div');card.className='rowcard';
+  var grid=document.createElement('div');grid.className='rowgrid '+def.cls;
+  def.fields.forEach(function(name,i){
+    var lab=document.createElement('label');lab.className='f';
+    var sp=document.createElement('span');sp.textContent=def.labels[i];lab.appendChild(sp);
+    var inp=document.createElement('input');
+    inp.type=(name==='價格'||name==='時長分鐘')?'number':'text';
+    if(inp.type==='number')inp.min='0';
+    inp.dataset.group=id;inp.dataset.field=name;
+    lab.appendChild(inp);grid.appendChild(lab);
+  });
+  card.appendChild(grid);
+  var del=document.createElement('button');del.type='button';del.className='del';del.title='刪除此列';del.textContent='×';
+  del.setAttribute('aria-label','刪除此列');
+  del.onclick=function(){card.remove();progress()};
+  card.appendChild(del);
+  document.getElementById(id).appendChild(card);
+}
+addRow('branches');addRow('staff');addRow('staff');
+addRow('services');addRow('services');addRow('services');
+$$('[data-add]').forEach(function(b){b.onclick=function(){addRow(b.dataset.add)}});
+
+var days=['一','二','三','四','五','六','日'];
+var weekEl=document.getElementById('week');
+days.forEach(function(d){
+  var day=document.createElement('div');day.className='day';
+  day.innerHTML='<div class="dname">星期'+d+'</div>'
+    +'<label class="times">開始<input type="time" data-day="'+d+'" data-f="開始" value="10:00"></label>'
+    +'<label class="times">結束<input type="time" data-day="'+d+'" data-f="結束" value="20:00"></label>'
+    +'<div class="lunch times"><label>午休開始<input type="time" data-day="'+d+'" data-f="午休開始"></label>'
+    +'<label>午休結束<input type="time" data-day="'+d+'" data-f="午休結束"></label></div>'
+    +'<label class="off"><input type="checkbox" data-day="'+d+'" data-f="公休">公休</label>';
+  var off=day.querySelector('[data-f="公休"]');
+  off.addEventListener('change',function(){day.classList.toggle('is-off',off.checked)});
+  weekEl.appendChild(day);
+});
+
+function fieldValue(name){
+  var els=$$('#form [name="'+name+'"]');
+  if(!els.length)return '';
+  var el=els[0];
+  if(el.type==='radio'){var c=$('#form input[name="'+name+'"]:checked');return c?c.value:''}
+  if(el.type==='checkbox')return el.checked?el.value:'';
+  return el.value.trim();
+}
+function groupRows(id){
+  return $$('#'+id+' .rowcard').map(function(card){
+    var parts=[];
+    rowDefs[id].fields.forEach(function(f,i){
+      var inp=card.querySelector('[data-field="'+f+'"]');
+      var v=inp?inp.value.trim():'';
+      if(v)parts.push(rowDefs[id].labels[i]+'：'+v);
+    });
+    return parts.length?parts.join('｜'):null;
+  }).filter(Boolean);
+}
+function weekLines(){
+  return days.map(function(d){
+    function g(f){return document.querySelector('[data-day="'+d+'"][data-f="'+f+'"]')}
+    if(g('公休').checked)return '星期'+d+'：公休';
+    var s='星期'+d+'：'+g('開始').value+'–'+g('結束').value;
+    if(g('午休開始').value)s+='（午休 '+g('午休開始').value+'–'+g('午休結束').value+'）';
+    return s;
+  });
+}
+var SIMPLE=['店名','預約網址代碼','負責人姓名','聯絡電話','聯絡 Email','店家地址','地址顯示方式','店家簡介','有 Logo 圖檔','組織模式','可否指定人員','指定人員加價','人員班表不同','最少提前預約','開放預約天數','預約確認方式','加購項目','施作前注意事項','是否收訂金','訂金金額','訂金付款方式','訂金繳付期限','遲到規則','取消改期規則','LINE 官方帳號','LINE 預約通知','Google 日曆同步','其他補充'];
+function collectText(){
+  var lines=['暮光預約系統｜新店家進駐收件表 v1.0',''];
+  SIMPLE.forEach(function(n){var v=fieldValue(n);if(v)lines.push(n+'：'+v)});
+  [['branches','分店'],['staff','服務人員'],['services','服務項目']].forEach(function(p){
+    var rows=groupRows(p[0]);
+    if(rows.length){lines.push('',p[1]+'：');rows.forEach(function(r){lines.push('・'+r)})}
+  });
+  lines.push('','每週營業時間：');
+  weekLines().forEach(function(l){lines.push('・'+l)});
+  return lines.join('\n');
+}
+function buildPayload(){
+  var data={};
+  data._subject='暮光新店家進駐收件表｜'+(fieldValue('店名')||'未填店名');
+  data._template='table';
+  data._captcha='false';
+  var honey=$('#form [name="_honey"]').value;
+  if(honey)data._honey=honey;
+  SIMPLE.forEach(function(n){var v=fieldValue(n);if(v)data[n]=v});
+  var b=groupRows('branches');if(b.length)data['分店']=b.join('\n');
+  var s=groupRows('staff');if(s.length)data['服務人員']=s.join('\n');
+  var sv=groupRows('services');if(sv.length)data['服務項目']=sv.join('\n');
+  data['每週營業時間']=weekLines().join('\n');
+  data['完整填寫內容']=collectText();
+  return data;
+}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2800)}
+function copyText(){
+  var text=collectText();
+  function done(){toast('已複製，貼回聊天室傳給我們就好')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy')}catch(e){}
+    ta.remove();done();
+  }
+}
+$('#btnCopy').onclick=copyText;
+
+function validate(){
+  var bad=null;
+  $$('#form [required]').forEach(function(el){
+    var ok=el.value.trim()!==''&&el.checkValidity();
+    el.classList.toggle('invalid',!ok);
+    if(!ok&&!bad)bad=el;
+  });
+  return bad;
+}
+function showStatus(kind,html){
+  var st=$('#status');st.className='status show '+kind;st.innerHTML=html;
+  st.scrollIntoView({behavior:'smooth',block:'center'});
+}
+var sending=false,sent=false;
+$('#btnSubmit').onclick=function(){
+  if(sending||sent)return;
+  var bad=validate();
+  if(bad){
+    toast('還有必填欄位沒填好，請先補上標 * 的欄位');
+    bad.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(function(){bad.focus()},350);
+    return;
+  }
+  sending=true;
+  var btn=$('#btnSubmit');btn.disabled=true;btn.textContent='送出中…';
+  $('#status').className='status';
+  fetch(ENDPOINT,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(buildPayload())
+  }).then(function(res){
+    return res.json().catch(function(){return {}}).then(function(body){
+      if(!res.ok||body.success===false||body.success==='false')throw new Error('send failed');
+    });
+  }).then(function(){
+    sending=false;sent=true;
+    btn.textContent='已送出';
+    showStatus('ok','<b>收到了，謝謝您！</b>您的進駐資料已經寄到我們信箱。我們會先幫您把店建好、自己測試一遍，確認沒問題再跟您聯絡開放預約。');
+    toast('送出成功，謝謝您');
+  }).catch(function(){
+    sending=false;btn.disabled=false;btn.textContent='再試一次送出';
+    showStatus('err','<b>送出沒有成功</b>可能是網路不穩，您的填寫內容都還在。請再按一次送出；如果還是不行，按下面「複製填寫內容」貼回聊天室傳給我們也可以。<div class="acts"><button type="button" class="act alt" id="btnCopy2">複製填寫內容</button></div>');
+    var b2=$('#btnCopy2');if(b2)b2.onclick=copyText;
+  });
+};
+function progress(){
+  var req=$$('#form [required]');
+  var done=req.filter(function(el){return el.value.trim()&&el.checkValidity()}).length;
+  var pct=req.length?Math.round(done/req.length*100):0;
+  $('#fill').style.width=pct+'%';
+  $('#progText').textContent='必填完成度 '+pct+'%（'+done+'/'+req.length+'）';
+}
+$('#form').addEventListener('input',function(e){
+  if(e.target.classList)e.target.classList.remove('invalid');
+  progress();
+});
+progress();
+</script>
+</body>
+</html>
